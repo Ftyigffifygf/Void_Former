@@ -131,6 +131,15 @@ def cmd_benchmark(args: argparse.Namespace) -> int:
     return 0
 
 
+def remaining_args(argv: list[str]) -> list[str]:
+    """Extract the arguments after the `harness` subcommand."""
+    try:
+        idx = argv.index("harness")
+        return argv[idx + 1:]
+    except ValueError:
+        return []
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Q-INTELLIGENCE Quantum Artificial Intelligence CLI")
     subparsers = parser.add_subparsers(dest="command")
@@ -157,6 +166,12 @@ def main() -> None:
     bench_p.add_argument("--epochs", type=int, default=2, help="Epochs per model")
     bench_p.add_argument("--output-dir", type=str, default="logs/benchmarks", help="Output directory")
 
+    # Unified harness
+    subparsers.add_parser(
+        "harness",
+        help="Run the unified quantum AI harness pipeline (see `python -m qai.harness --help`)",
+    )
+
     args = parser.parse_args()
 
     if args.command == "doctor":
@@ -167,6 +182,11 @@ def main() -> None:
         sys.exit(cmd_train(args))
     elif args.command == "benchmark":
         sys.exit(cmd_benchmark(args))
+    elif args.command == "harness":
+        from qai.harness.cli import main as harness_main
+
+        sys.argv = [sys.argv[0]] + remaining_args(sys.argv)
+        harness_main()
     else:
         parser.print_help()
 

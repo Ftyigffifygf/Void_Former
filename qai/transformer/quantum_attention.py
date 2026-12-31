@@ -11,7 +11,7 @@ from qai.core.tensor_utils import normalize_quantum_features
 
 
 class QuantumAttention(nn.Module):
-    """
+    r"""
     Quantum Attention Mechanism:
     Evaluates similarity between query and key states using a parameterized overlap circuit:
       |psi_theta(x)> = U_theta(x)|0>^{\otimes n}
