@@ -1,0 +1,17 @@
+# Q-INTELLIGENCE Unified Quantum AI Harness — declarative run configuration.
+# Every key under `run:` overrides the CLI defaults of `qai-harness run`.
+# Command-line flags take precedence over this file.
+
+run:
+  pipeline: smoke          # smoke | bench | research | full
+  steps: 10                # training steps for train/ab stages
+  epochs: 1                # epochs for the Q-INTELLIGENCE benchmark suite
+  seed: 42                 # global deterministic seed
+  model: voidformer_quantum # ModelRegistry name used by the train stage
+  d_model: 64
+  seq_len: 32
+  batch_size: 4
+  vocab_size: 128
+  num_samples: 100
+  n_qubits: 4              # qubits per token
+  run_dir: logs/harness_runs
