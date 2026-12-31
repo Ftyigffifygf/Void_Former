@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "voidformer"
-version = "0.1.0"
-description = "Virtual Quantum Computing Simulator & Processor for Neural Language Models"
+version = "1.0.0"
+description = "Q-INTELLIGENCE: High-End Quantum AI Harness for the VoidFormer Suite"
 authors = [{ name = "VoidFormer Team" }]
 dependencies = [
     "torch>=2.0.0",
@@ -20,7 +20,10 @@ dependencies = [
     "numpy>=1.24.0",
 ]
 
+[project.scripts]
+qai-harness = "qai.harness.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["voidformer*"]
-exclude = ["tests*", "harness-plugins*"]
+include = ["qai*", "voidformer*"]
+exclude = ["tests*", "harness-plugins*", "qml*", "frontend*", "notebooks*", "configs*", "checkpoints*", "logs*"]

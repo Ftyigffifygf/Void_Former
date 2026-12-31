@@ -8,7 +8,11 @@ import sys
 
 def main():
     parser = argparse.ArgumentParser(description="VoidFormer Universal Dispatcher CLI")
-    parser.add_argument("mode", choices=["train", "infer", "demo", "test", "harness"], help="Execution command")
+    parser.add_argument(
+        "mode",
+        choices=["train", "infer", "demo", "test", "harness"],
+        help="Execution command ('harness' runs the unified Q-INTELLIGENCE quantum AI harness)",
+    )
     parser.add_argument("extra", nargs=argparse.REMAINDER, help="Arguments for underlying command")
     args = parser.parse_args()
 
@@ -21,19 +25,19 @@ def main():
         sys.argv = [sys.argv[0]] + args.extra
         infer_main()
     elif args.mode == "demo":
-        from voidformer.quantum_init import initialize_quantum_processor
+        from voidformer.quantum.quantum_processor import initialize_quantum_processor
         import torch
         proc = initialize_quantum_processor(d_model=64, n_qubits_per_token=4)
         x = torch.randn(2, 8, 64)
         out, diag = proc(x)
         print("VoidFormer Quantum Demo Execution Complete!")
         print(f"Output shape: {out.shape}")
-        print(f"Initial entropy: {diag.get('initial_quantum_entropy', 0.0):.4f}")
+        print(f"Von Neumann entropy: {diag.get('von_neumann_entropy', 0.0):.4f}")
     elif args.mode == "test":
         import pytest
         sys.exit(pytest.main(args.extra))
     elif args.mode == "harness":
-        from voidformer.harness.cli import main as harness_main
+        from qai.harness.cli import main as harness_main
         sys.argv = [sys.argv[0]] + args.extra
         harness_main()
 

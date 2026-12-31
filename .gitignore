@@ -4,3 +4,7 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+
+# Harness run-time log artifacts (legacy CLI stages)
+harness_*.jsonl
+harness_log.jsonl
