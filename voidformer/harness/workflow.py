@@ -84,7 +84,7 @@ class WorkflowDAG:
                 return True
             except Exception:  # noqa: BLE001 - node isolation boundary
                 continue
-        context.setdefault(node.node_id, {})"status"] = "failed"
+        context.setdefault(node.node_id, {})["status"] = "failed"
         return False
 
     def run(self, initial_context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
